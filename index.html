@@ -896,6 +896,8 @@ const D_CARB={n:'Carboidrato',ops:[
  O('batata_air_cong','170 g de batata na air fryer (congelada)',374,6,58,14),
  O('batata_frita','120 g de batata frita de restaurante',374,4,49,18,'Mais gordura; melhor para quando sair'),
  O('batata_doce','500 g de batata-doce cozida',385,5,90,1),
+ O('pure','340 g de purê de batata',384,7,54,14),
+ O('nhoque','270 g de nhoque com molho',378,11,68,7),
  O('mandioca','300 g de mandioca cozida',375,2,90,1),
  O('cuscuz','340 g de cuscuz de milho pronto',384,7,86,2),
  O('pao_fr','2 pães franceses e meio (125 g)',375,11,73,4,'Para montar sanduíche com a proteína',Q(2.5,.5,'pão francês','pães franceses'))]};
@@ -905,7 +907,14 @@ const D_PROT={n:'Proteína',ops:[
  O('patinho','130 g de patinho (bife ou moído)',285,47,0,10),
  O('acem','160 g de carne moída comum',340,43,0,17,'Escorra a gordura e não use o azeite'),
  O('porco','130 g de lombo de porco',273,46,0,8),
+ O('alcatra','130 g de alcatra',313,42,0,15),
+ O('contrafile','120 g de contrafilé',334,38,0,19,'Não use o azeite'),
+ O('pernil','130 g de pernil',341,42,0,18,'Não use o azeite'),
+ O('peru','160 g de peru ou chester',261,42,0,9),
+ O('linguica','120 g de linguiça',355,28,0,26,'Mais gordura; não use o azeite'),
  O('tilapia','180 g de tilápia',230,47,0,5),
+ O('salmao','160 g de salmão',330,35,0,20,'Não use o azeite'),
+ O('camarao','200 g de camarão',198,48,0,1),
  O('atum','2 latas de atum em água (200 g drenado)',232,50,0,2,'Até 3 vezes por semana',Q(2,.5,'lata de atum em água','latas de atum em água')),
  O('sardinha','2 latas de sardinha (170 g drenado)',350,42,0,19,'Não use o azeite',Q(2,.5,'lata de sardinha','latas de sardinha')),
  O('ovos','4 ovos + 4 claras',354,40,2,19,'Quando não tiver carne; não use o azeite')]};
@@ -961,7 +970,7 @@ const F=(n,u,b,k,p,c,g)=>({n,u,b,k,p,c,g});
 const FOODS=[
  ['carne','Carnes e ovos',[F('Peito de frango','g',100,165,31,0,3.6),F('Coxa ou sobrecoxa sem pele','g',100,200,28,0,9.5),F('Patinho','g',100,219,36,0,7.3),F('Carne moída comum','g',100,212,27,0,10.9),F('Alcatra','g',100,241,32,0,11.6),F('Contrafilé','g',100,278,32,0,15.5),F('Picanha','g',100,289,26,0,19.5),F('Costela bovina','g',100,373,29,0,27.7),F('Linguiça','g',100,296,23,0,21.9),F('Lombo de porco','g',100,210,36,0,6.4),F('Tilápia','g',100,128,26,0,2.7),F('Salmão','g',100,206,22,0,12.4),F('Atum em água','g',100,116,25.5,0,.8),F('Sardinha em lata','g',100,208,24.6,0,11.5),F('Camarão','g',100,99,24,0,.3),F('Ovo','un',1,72,6.3,.4,4.8),F('Queijo mussarela','g',30,99,6.8,.9,7.6),F('Presunto','g',30,28,4.3,.6,.8),F('Whey','dose',1,120,24,3,2)]],
  ['base','Acompanhamentos',[F('Arroz','g',100,128,2.5,28,.2),F('Arroz integral','g',100,124,2.6,25.8,1),F('Feijão','g',100,76,4.8,13.6,.5),F('Macarrão','g',100,158,5.8,30.9,.9),F('Batata cozida','g',100,87,1.9,20,.1),F('Batata-doce','g',100,77,1,18.4,.1),F('Batata na air fryer (congelada)','g',100,220,3.5,34,8),F('Batata na air fryer (natural, pouco óleo)','g',100,150,3,27,3.5),F('Purê de batata','g',100,113,2,16,4.2),F('Mandioca','g',100,125,.6,30,.3),F('Cuscuz','g',100,113,2.2,25,.7),F('Farofa','g',30,122,.6,24,2.7),F('Pão francês','un',1,150,4.5,29,1.5),F('Pão integral','un',1,63,3,11,1),F('Tapioca (goma)','g',60,144,0,36,0),F('Aveia','g',20,79,2.8,13.3,1.7),F('Salada crua','g',100,20,1,4,.2),F('Legumes cozidos','g',100,35,2,7,.3),F('Azeite','un',1,45,0,0,5),F('Pasta de amendoim','g',15,88,3.6,3,7.5),F('Amendoim ou castanha','g',20,118,4.5,4.5,10),F('Lentilha','g',100,93,6.3,16.3,.5)]],
- ['fora','Restaurante',[F('Prato feito (arroz, feijão, carne, salada)','un',1,750,40,85,27),F('Batata frita de restaurante','g',100,312,3.4,41,15),F('Parmegiana','un',1,480,42,22,25),F('Estrogonofe de frango','g',100,157,17.6,3,8),F('Estrogonofe de carne','g',100,173,15,3,11),F('Lasanha','g',100,150,8.5,13,7),F('Macarrão ao molho branco','g',100,200,8,22,9),F('Nhoque com molho','g',100,140,4,25,2.7),F('Risoto','g',100,165,4.5,22,6.5),F('Yakisoba','g',100,125,7.5,18,2.6),F('Feijoada','g',100,140,8.7,11.6,6.5),F('Moqueca de peixe','g',100,120,13,3,6.2),F('Frango à passarinho (sem osso)','g',100,260,26,5,15),F('Omelete','un',1,190,13,1,15),F('Sushi (peça)','un',1,45,1.5,8,.6),F('Temaki','un',1,300,14,38,10)]],
+ ['fora','Restaurante',[F('Prato feito (arroz, feijão, carne, salada)','un',1,750,40,85,27),F('Batata frita de restaurante','g',100,312,3.4,41,15),F('Parmegiana','un',1,480,42,22,25),F('Estrogonofe de frango','g',100,157,17.6,3,8),F('Estrogonofe de carne','g',100,173,15,3,11),F('Lasanha','g',100,150,8.5,13,7),F('Macarrão ao molho branco','g',100,200,8,22,9),F('Nhoque com molho','g',100,140,4,25,2.7),F('Risoto','g',100,165,4.5,22,6.5),F('Yakisoba','g',100,125,7.5,18,2.6),F('Feijoada','g',100,140,8.7,11.6,6.5),F('Moqueca de peixe','g',100,120,13,3,6.2),F('Frango à passarinho (sem osso)','g',100,260,26,5,15),F('Omelete','un',1,190,13,1,15),F('Quibe cru','g',100,109,12.4,10.8,1.7),F('Sushi (peça)','un',1,45,1.5,8,.6),F('Temaki','un',1,300,14,38,10)]],
  ['fruta','Frutas',[F('Banana','un',1,90,1,23,.3),F('Maçã','un',1,78,.4,21,.2),F('Laranja','un',1,85,1.7,21,.2),F('Mamão','g',100,43,.5,11,.1),F('Abacaxi','g',100,50,.5,13,.1),F('Manga','g',100,60,.8,15,.4),F('Uva','g',100,69,.7,18,.2),F('Melancia','g',100,30,.6,7.6,.2),F('Morango','g',100,32,.7,7.7,.3),F('Abacate','g',100,160,2,8.5,14.7)]],
  ['doce','Doces',[F('Bombom','un',1,110,1,12,6),F('Chocolate','g',25,135,1.8,14.8,7.8),F('Brigadeiro','un',1,90,1,14,3),F('Paçoca','un',1,100,3,10,5),F('Sorvete','un',1,125,2,14,7),F('Picolé de fruta','un',1,65,0,16,0),F('Açaí','ml',300,330,3,55,11),F('Bolo simples','un',1,200,3,32,7),F('Bolo recheado','un',1,330,4,45,15),F('Mousse','g',100,230,4,28,11),F('Torta doce','un',1,380,5,45,20),F('Pudim','un',1,225,5,35,7),F('Cookie','un',1,240,3,32,11),F('Donut','un',1,250,4,30,13),F('Doce de leite','un',1,62,1,12,1),F('Leite condensado','un',1,64,1.5,11,1.7)]],
  ['natal','Natal e festas',[F('Pavê','g',100,270,4,33,13),F('Rabanada','un',1,200,5,26,8.5),F('Panetone','g',80,290,6,44,10),F('Chocotone','g',80,320,6,40,15),F('Manjar','g',100,180,2,26,7.5),F('Peru','g',100,163,26,0,5.7),F('Chester','g',100,170,25,1,7),F('Tender','g',100,170,20,3,8.5),F('Pernil','g',100,262,32,0,14),F('Bacalhoada','g',100,170,14,9,8.5),F('Salpicão','g',100,148,14,4.6,7.8),F('Maionese de batata','g',100,140,2,13,9),F('Arroz à grega','g',100,145,2.7,28,2.3),F('Espumante','un',1,100,0,3,0)]],
@@ -972,14 +981,14 @@ const M_BIFE='bife pequeno:80,bife médio:120,bife grande:170',M_CHUR='fatia fin
 const M_AIR='punhado:40,prato pequeno:100,prato cheio:200,cesto cheio:350';
 const MED={'Peito de frango':'filé pequeno:80,filé médio:120,filé grande:170,colher de sopa (desfiado):20','Coxa ou sobrecoxa sem pele':'coxa:50,sobrecoxa:80','Patinho':M_BIFE+',colher de sopa (moído):25','Carne moída comum':'colher de sopa:25,colher grande de servir:45,escumadeira:80','Alcatra':M_CHUR,'Contrafilé':M_CHUR,'Picanha':M_CHUR,'Costela bovina':'pedaço pequeno:50,pedaço médio:100','Linguiça':'gomo:70,rodela:10','Lombo de porco':'fatia:50,bife médio:110','Tilápia':'filé pequeno:80,filé médio:120,filé grande:170','Salmão':'filé pequeno:100,filé médio:150','Atum em água':'colher de sopa:20,lata:100','Sardinha em lata':'unidade:35,lata:85','Camarão':'unidade:10,colher de sopa:25','Queijo mussarela':'fatia:20,pedaço:30','Presunto':'fatia:15',
 'Arroz':M_ARROZ,'Arroz integral':M_ARROZ,'Arroz à grega':M_ARROZ,'Feijão':'colher de sopa:20,concha pequena:80,concha cheia:130','Lentilha':'colher de sopa:20,concha pequena:80,concha cheia:130','Macarrão':'garfada:20,pegador:80,escumadeira:110,prato cheio:300','Batata cozida':'colher de sopa:30,unidade média:140','Batata-doce':'fatia média:40,unidade média:150','Batata na air fryer (congelada)':M_AIR,'Batata na air fryer (natural, pouco óleo)':M_AIR,'Batata frita de restaurante':'punhado:40,porção pequena:80,porção média:120,porção grande:170,porção de bar inteira:400','Purê de batata':'colher de sopa:35,colher grande de servir:80','Mandioca':'colher de sopa:30,pedaço médio:80','Cuscuz':'colher de sopa:25,fatia média:130','Farofa':'colher de sopa:15,colher grande de servir:35','Pão integral':'fatia:1','Aveia':'colher de sopa:10','Salada crua':'pegador:30,prato pequeno:60,prato cheio:120','Legumes cozidos':'colher de sopa:30,colher grande de servir:60','Azeite':'colher de chá:1,colher de sopa:2.7','Pasta de amendoim':'colher de chá:8,colher de sopa:18','Amendoim ou castanha':'punhado:25',
-'Prato feito (arroz, feijão, carne, salada)':M_TAM,'Parmegiana':M_TAMA,'Estrogonofe de frango':'colher de sopa:30,concha:120','Estrogonofe de carne':'colher de sopa:30,concha:120','Lasanha':'pedaço pequeno:150,pedaço médio:220,pedaço grande:320','Macarrão ao molho branco':'pegador:90,prato médio:250,prato cheio:350','Nhoque com molho':'colher grande de servir:70,prato médio:250,prato cheio:350','Risoto':'colher de sopa:30,colher grande de servir:60,prato médio:250','Yakisoba':'pegador:90,prato médio:300,caixinha:450','Feijoada':'concha:140,prato cheio:350','Moqueca de peixe':'concha:140,prato médio:250','Frango à passarinho (sem osso)':'pedaço:30','Omelete':'pequena (2 ovos):1,grande (3 ovos):1.5','Sushi (peça)':'peça:1','Temaki':'unidade:1',
+'Prato feito (arroz, feijão, carne, salada)':M_TAM,'Parmegiana':M_TAMA,'Estrogonofe de frango':'colher de sopa:30,concha:120','Estrogonofe de carne':'colher de sopa:30,concha:120','Lasanha':'pedaço pequeno:150,pedaço médio:220,pedaço grande:320','Macarrão ao molho branco':'pegador:90,prato médio:250,prato cheio:350','Nhoque com molho':'colher grande de servir:70,prato médio:250,prato cheio:350','Risoto':'colher de sopa:30,colher grande de servir:60,prato médio:250','Yakisoba':'pegador:90,prato médio:300,caixinha:450','Feijoada':'concha:140,prato cheio:350','Moqueca de peixe':'concha:140,prato médio:250','Frango à passarinho (sem osso)':'pedaço:30','Omelete':'pequena (2 ovos):1,grande (3 ovos):1.5','Quibe cru':'colher de sopa:30,porção pequena:100,porção média:200','Sushi (peça)':'peça:1','Temaki':'unidade:1',
 'Banana':'pequena:.75,média:1,grande:1.3','Maçã':'pequena:.75,média:1,grande:1.3','Laranja':'pequena:.75,média:1,grande:1.3','Mamão':'fatia média:170,colher de sopa:35','Abacaxi':'fatia média:75','Manga':'unidade pequena:150,unidade grande:300','Uva':'unidade:8,cacho pequeno:150','Melancia':'fatia média:200,fatia grande:300','Morango':'unidade:12','Abacate':'colher de sopa:45,metade:200',
 'Chocolate':'quadradinho:6,barra pequena:25,barra grande:90','Brigadeiro':'de festa:.7,grande:1.3','Sorvete':'bola:1,casquinha:1.6,pote pequeno:2.2','Açaí':'copo de 300 ml:300,copo de 500 ml:500,copo de 700 ml:700','Bolo simples':M_FT,'Bolo recheado':M_FT,'Mousse':'colher de sopa:30,colher grande de servir:70,taça:120','Torta doce':M_FT,'Pudim':M_FT,'Cookie':'pequeno:.35,médio:.65,grande:1','Doce de leite':'colher de chá:.5,colher de sopa:1','Leite condensado':'colher de chá:.5,colher de sopa:1',
 'Pavê':'colher de sopa:40,colher grande de servir:80,pedaço médio:130,pedaço grande:200','Rabanada':M_TAMA,'Panetone':'fatia pequena:50,fatia média:80,fatia grande:120','Chocotone':'fatia pequena:50,fatia média:80,fatia grande:120','Manjar':'colher de sopa:40,fatia média:110','Peru':M_FATIA,'Chester':M_FATIA,'Tender':'fatia fina:20,fatia grossa:45','Pernil':M_FATIA,'Bacalhoada':'colher grande de servir:80,pedaço médio:150','Salpicão':'colher de sopa:30,colher grande de servir:70','Maionese de batata':'colher de sopa:35,colher grande de servir:80','Espumante':'taça:1',
 'Hambúrguer':M_TAM,'Cheeseburger de fast-food':'simples:1,duplo:1.5','X-tudo':M_TAM,'Pizza':M_FT+',brotinho inteiro:2.4','Pizza doce':M_FT+',brotinho inteiro:2.4','Cachorro-quente':M_TAM,'Coxinha':'de festa:.3,média:1,grande:1.4','Pastel de carne':'de festa:.2,médio:1,grande:1.5','Esfiha de carne':'pequena:.6,média:1','Pão de queijo':'pequeno:.35,médio:.7,grande:1','Sanduíche natural':'metade:.5,inteiro:1','Pipoca':'saquinho:1,balde pequeno:2,balde grande:4',
 'Café com leite':'xícara:150,copo:250','Leite integral':'copo:200','Leite desnatado':'copo:200','Iogurte natural':'pote:170,colher de sopa:30','Suco de laranja':'copo:300,jarra:1000','Água de coco':'copo:300','Refrigerante':M_LATA,'Refrigerante zero':M_LATA,'Energético':'lata:1,lata grande:1.9','Cerveja':'copo:.85,long neck:.95,lata:1,garrafa de 600 ml:1.7','Chope':'copo:300,caneca:500','Caipirinha':'copo:1','Vinho':'taça:1,garrafa:5'};
 // Mesmas medidas nos itens da base
-const BASE_MED={batata_air:'Batata na air fryer (natural, pouco óleo)',batata_air_cong:'Batata na air fryer (congelada)',batata_frita:'Batata frita de restaurante',arroz:'Arroz',arroz_int:'Arroz integral',macarrao:'Macarrão',batata:'Batata cozida',batata_doce:'Batata-doce',mandioca:'Mandioca',cuscuz:'Cuscuz',frango:'Peito de frango',sobrecoxa:'Coxa ou sobrecoxa sem pele',patinho:'Patinho',acem:'Carne moída comum',porco:'Lombo de porco',tilapia:'Tilápia',mamao:'Mamão',manga:'Manga',uva:'Uva',melancia:'Melancia',morango:'Morango'};
+const BASE_MED={pure:'Purê de batata',nhoque:'Nhoque com molho',alcatra:'Alcatra',contrafile:'Contrafilé',pernil:'Pernil',peru:'Peru',linguica:'Linguiça',salmao:'Salmão',camarao:'Camarão',batata_air:'Batata na air fryer (natural, pouco óleo)',batata_air_cong:'Batata na air fryer (congelada)',batata_frita:'Batata frita de restaurante',arroz:'Arroz',arroz_int:'Arroz integral',macarrao:'Macarrão',batata:'Batata cozida',batata_doce:'Batata-doce',mandioca:'Mandioca',cuscuz:'Cuscuz',frango:'Peito de frango',sobrecoxa:'Coxa ou sobrecoxa sem pele',patinho:'Patinho',acem:'Carne moída comum',porco:'Lombo de porco',tilapia:'Tilápia',mamao:'Mamão',manga:'Manga',uva:'Uva',melancia:'Melancia',morango:'Morango'};
 const isW=f=>f.u==='g'||f.u==='ml';
 // Medida inicial: a primeira nas comidas pesadas, o tamanho médio nas outras
 const measDef=(f,L)=>isW(f)?0:Math.max(0,L.findIndex(m=>m.v===1));
@@ -1008,7 +1017,7 @@ const dietSum=os=>os.reduce((a,o)=>({k:a.k+o.k,p:a.p+o.p,c:a.c+o.c,g:a.g+o.g}),{
 const mealItems=(d,m)=>m.slots.map((s,i)=>dietItem(d,m,i));
 const foodSum=xs=>dietSum(xs.map(e=>foodVal(e,e.v)));
 // O que já foi comido e como o dia fecha se o resto seguir a base
-const eatOf=d=>dietSum([...DIET.filter(m=>d.done[m.id]&&!d.rep[m.id]).flatMap(m=>mealItems(d,m)),foodSum(d.x)]);
+const eatOf=d=>dietSum([...DIET.filter(m=>d.done[m.id]&&!d.rep[m.id]).flatMap(m=>mealItems(d,m)),foodSum(d.x.filter(e=>!e.m||d.done[e.m]))]);
 const planOf=d=>dietSum([...DIET.filter(m=>!d.rep[m.id]&&(!m.opt||d.done[m.id])).flatMap(m=>mealItems(d,m)),foodSum(d.x)]);
 const MEALS=DIET.filter(m=>!m.opt);
 // Meta com folga: qualquer dia dentro da faixa conta como certo
@@ -1029,6 +1038,7 @@ function dietMsg(G,day){
  return `Dentro da faixa de ${fmtInt(G.lo)} a ${fmtInt(G.hi)} 👍`}
 const macros=s=>`${fmtInt(s.k)} kcal · P ${fmtInt(s.p)} · C ${fmtInt(s.c)} · G ${fmtInt(s.g)}`;
 const foodRow=(d,e)=>`<div class="row"><div class="dname" data-act="fedit" data-i="${d.x.indexOf(e)}"><div class="r1">${esc(foodLbl(e))} <span class="dgo">›</span></div><div class="r2">${macros(foodVal(e,e.v))}</div></div><div class="qty"><button data-act="fdel" data-i="${d.x.indexOf(e)}" aria-label="Tirar">✕</button></div></div>`;
+const main=m=>m.id==='almoco'||m.id==='janta';
 function rDieta(){const d=dietDay(),G=goalOf(d),eat=eatOf(d),day=planOf(d),n=MEALS.filter(m=>d.done[m.id]).length,left=G.k-eat.k,ex=d.x.filter(e=>!e.m);
  const bar=(l,v,g,u)=>`<div style="margin-top:9px"><div style="display:flex;justify-content:space-between;font-size:13px"><span class="r2" style="color:var(--mut)">${l}</span><span><b>${fmtInt(v)}</b> de ${fmtInt(g)}${u}</span></div><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`;
  let h=`<div class="card" id="dhoje"><div class="exhead"><div class="exn">Hoje</div><span class="cnt ${n===MEALS.length?'full':''}">${n}/${MEALS.length} refeições</span></div>${bar('Calorias',eat.k,G.k,' kcal')}${bar('Proteína',eat.p,G.p,' g')}<div class="exm" style="margin-top:9px">Já foi: carboidrato ${fmtInt(eat.c)} g · gordura ${fmtInt(eat.g)} g${left>0?` · ainda cabem ${fmtInt(left)} kcal`:''}</div><div class="exm" style="margin-top:6px">Se o resto do dia seguir a base, fecha em <b style="color:var(--tx)">${fmtInt(day.k)} kcal</b> e ${fmtInt(day.p)} g de proteína. ${dietMsg(G,day)}</div>`+
@@ -1041,7 +1051,7 @@ function rDieta(){const d=dietDay(),G=goalOf(d),eat=eatOf(d),day=planOf(d),n=MEA
   h+=`<div class="card ${m.opt?'dopt':''}" data-meal="${m.id}"><div class="exhead"><div><div class="exn">${m.n}</div><div class="exm">${m.h} · ${m.opt&&!ok?'marque só se comer':macros(s)}</div></div><button class="chk ${ok?'dchk':''}" data-act="dmeal" data-k="${m.id}" aria-label="Marcar ${m.n}">✓</button></div>`+
   (rep?xs.map(e=>foodRow(d,e)).join(''):os.map((t,i)=>{const at=`data-k="${m.id}" data-i="${i}"`,note=[t.o!==m.slots[i].ops[0]?'trocado':'',t.v!==t.s.b?`${t.v>t.s.b?'mais':'menos'} que a base`:'',esc(t.o.obs)].filter(Boolean).join(' · ');
    return quickBtns(m,i,t.o)+`<div class="row"><div class="dname" data-act="dswap" ${at}><div class="r1">${esc(t.n)} <span class="dgo">›</span></div><div class="r2">${fmtInt(t.k)} kcal${note?' · '+note:''}</div></div><div class="qty"><button data-act="dqty" ${at} data-d="-1" aria-label="Menos">−</button><button data-act="dqty" ${at} data-d="1" aria-label="Mais">+</button></div></div>`}).join(''))+
-  (m.opt?'':`<div class="exbtns"><button data-act="fopen" data-m="${m.id}">${rep?'+ adicionar':'comi outra coisa'}</button>${rep?`<button data-act="unrep" data-k="${m.id}">voltar para a base</button>`:''}</div>`)+`</div>`});
+  (m.opt?'':`<div class="xadd">${rep?`<button data-act="fopen" data-m="${m.id}">+ Item</button>`:''}${main(m)?`<button data-act="mealopen" data-k="${m.id}">⇄ Trocar refeição</button>`:rep?'':`<button data-act="fopen" data-m="${m.id}">⇄ Comi outra coisa</button>`}${rep?`<button data-act="unrep" data-k="${m.id}">Voltar à base</button>`:''}</div>`)+`</div>`});
  return h+rDietWeek()+`<div class="h2">Ajuste pela balança</div><div class="card" style="font-size:14px;color:var(--mut);line-height:1.6">Pese-se 3 vezes por semana, em jejum, e olhe a média. O ideal é perder de 0,3 a 0,5 kg por semana.<br><b style="color:var(--tx)">Não caiu em 2 semanas:</b> 60 g a menos de arroz no almoço e na janta.<br><b style="color:var(--tx)">Caiu mais de 0,7 kg por semana ou a força despencou:</b> arroz em 350 g no almoço e na janta.</div>`}
 // Semana: só entra na média o dia com 3 refeições ou mais marcadas
 function rDietWeek(){const D=[];const s=new Date(weekStart()+'T12:00:00');
@@ -1051,6 +1061,36 @@ function rDietWeek(){const D=[];const s=new Date(weekStart()+'T12:00:00');
 function rDietSwap(id,i){const d=dietDay(),m=DIET.find(x=>x.id===id),s=m.slots[i],t=dietItem(d,m,i),un=t.s.b===1&&!t.o.q?'porções':'unidades';
  if(t.s.g){const f={n:t.o.n,u:'g',b:t.s.b,k:t.o.k,p:t.o.p,c:t.o.c,g:t.o.g},L=measures(f,BASE_MED[t.o.id]);pick={...pick,f,i:-1,L,mi:L.length-1,q:t.v,base:true}}
  return `<h3>${m.n}: ${s.n.toLowerCase()}</h3><div class="exm" style="margin:-6px 0 12px">Vale só para hoje.</div><div class="card">${t.s.g?`<div id="meas">${rMeas()}</div>`:`<label>Quantidade (${un})<input id="dqin" inputmode="decimal" value="${String(t.v).replace('.',',')}"></label>`}<button class="primary" style="width:100%" data-act="dqset" data-k="${id}" data-i="${i}">Usar esta quantidade</button></div>${s.ops.length>1?'<div class="h2">Trocar por</div>':''}<div class="card">`+s.ops.map((o,j)=>`<div class="row ${o===t.o?'sel':''}" data-act="dpick" data-k="${id}" data-i="${i}" data-o="${j}"><div><div class="r1">${esc(o.n)}</div><div class="r2">${o.k} kcal · ${o.p} g de proteína${j?'':' · padrão'}${o.obs?' · '+esc(o.obs):''}</div></div><span class="r2">${o===t.o?'✓':'›'}</span></div>`).join('')+`</div><button class="link" data-act="close">Cancelar</button>`}
+// Refeições prontas: [nome, [[comida, medida, quantidade]]]; depois de escolher, cada item pode ser mudado
+const A_='Arroz',CS='colher de sopa';
+const COMBOS=[['Em casa',[
+ ['Bife, arroz, feijão e batata na air fryer',[['Patinho','bife médio',1],[A_,CS,5],['Feijão','concha pequena',1],['Batata na air fryer (congelada)','prato pequeno',1]]],
+ ['Frango com batata na air fryer e salada',[['Peito de frango','filé grande',1],['Batata na air fryer (natural, pouco óleo)','prato cheio',1],['Salada crua','prato pequeno',1]]],
+ ['Macarrão com carne moída',[['Macarrão','pegador',3],['Carne moída comum',CS,5]]],
+ ['Estrogonofe com arroz e batata',[['Estrogonofe de frango','concha',1.5],[A_,CS,6],['Batata na air fryer (congelada)','punhado',1]]],
+ ['Omelete com arroz e salada',[['Omelete','grande (3 ovos)',1],[A_,CS,6],['Salada crua','prato pequeno',1]]],
+ ['Lasanha com salada',[['Lasanha','pedaço grande',1],['Salada crua','prato pequeno',1]]]]],
+['Fora de casa',[
+ ['Hambúrguer com batata frita',[['Hambúrguer','médio',1],['Batata frita de restaurante','porção pequena',1]]],
+ ['Só o hambúrguer',[['Hambúrguer','médio',1]]],
+ ['Pizza',[['Pizza','fatia média',3]]],
+ ['Prato feito',[['Prato feito (arroz, feijão, carne, salada)','médio',1]]],
+ ['Parmegiana com arroz e batata frita',[['Parmegiana','média',1],[A_,CS,4],['Batata frita de restaurante','porção pequena',1]]],
+ ['Churrasco',[['Picanha','fatia grossa',2],['Linguiça','gomo',1],[A_,CS,3],['Farofa',CS,2]]],
+ ['Quibe cru com pão',[['Quibe cru','porção média',1],['Pão francês','unidade',1],['Azeite','colher de sopa',1]]],
+ ['Sushi',[['Sushi (peça)','peça',15]]],
+ ['Temaki',[['Temaki','unidade',2]]],
+ ['Yakisoba',[['Yakisoba','caixinha',1]]],
+ ['Feijoada com arroz e farofa',[['Feijoada','concha',2],[A_,CS,4],['Farofa',CS,2]]],
+ ['Cachorro-quente',[['Cachorro-quente','médio',1]]]]],
+['Natal e festas',[
+ ['Ceia de Natal',[['Peru','fatia grossa',2],['Arroz à grega',CS,4],['Salpicão',CS,3],['Farofa',CS,2]]],
+ ['Bacalhoada com arroz',[['Bacalhoada','pedaço médio',2],[A_,CS,4]]],
+ ['Salgadinhos de festa',[['Salgadinho de festa','unidade',10]]]]]];
+const comboItems=c=>c[1].map(([n,l,q])=>{const f=FOODS.flatMap(x=>x[2]).find(x=>x.n===n),o=measures(f).find(m=>m.l===l);return {...f,v:o.v*q,mu:l,mq:q}});
+function rMeals(id){const rep=dietDay().rep[id],m=DIET.find(x=>x.id===id);
+ return `<h3>Trocar: ${m.n.toLowerCase()}</h3><div class="exm" style="margin:-6px 0 12px">Troca a refeição inteira, só hoje. Depois dá para mudar a quantidade de cada item.</div>${rep?'':`<button class="ghost" style="width:100%" data-act="fopen" data-m="${id}">Montar meu prato</button>`}`+
+ COMBOS.map(([t,cs],a)=>`<div class="h2">${t}</div><div class="card">${cs.map((c,b)=>`<div class="row ${rep===c[0]?'sel':''}" data-act="mealset" data-k="${id}" data-a="${a}" data-b="${b}"><div><div class="r1">${c[0]}</div><div class="r2">${macros(foodSum(comboItems(c)))}</div></div><span class="r2">${rep===c[0]?'✓':'›'}</span></div>`).join('')}</div>`).join('')+'<button class="link" data-act="close">Cancelar</button>'}
 // Escolher comida: lista com busca, depois a quantidade com os macros calculados
 let pick={m:'',cat:'carne',f:null,i:-1};
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -1227,6 +1267,8 @@ const A={
  dpick:t=>{const d=dietDay(true),m=DIET.find(x=>x.id===t.dataset.k),i=+t.dataset.i,o=m.slots[i].ops[+t.dataset.o],key=m.id+'.'+i;if(o!==dietOp(d,m,i))delete d.q[key];if(+t.dataset.o)d.sel[key]=o.id;else delete d.sel[key];closeModal();dietSaved()},
  dqty:t=>{const d=dietDay(),k=t.dataset.k,i=+t.dataset.i,it=dietItem(d,DIET.find(x=>x.id===k),i);setQty(k,i,it.v+it.s.s*t.dataset.d)},
  dqset:t=>{const w=$('#dqin'),q=num((w||$('#fv')).value),v=w||q==null?q:q*pick.L[pick.mi].v;if(v==null||v<0){toast('Coloque a quantidade');return}closeModal();setQty(t.dataset.k,+t.dataset.i,v)},
+ mealopen:t=>openSheet(rMeals(t.dataset.k)),
+ mealset:t=>{const k=t.dataset.k,c=COMBOS[+t.dataset.a][1][+t.dataset.b],d=dietDay(true);d.x=[...d.x.filter(e=>e.m!==k),...comboItems(c).map(e=>({...e,m:k}))];d.rep[k]=c[0];closeModal();dietSaved();toast(d.done[k]?'Trocado':'Trocado. Marque ✓ quando comer')},
  fopen:t=>{pick={m:t.dataset.m||'',cat:t.dataset.m?'fora':'doce',f:null,i:-1};openSheet(rFoods())},
  fcat:t=>{pick.cat=t.dataset.k;openSheet(rFoods())},
  fback:()=>openSheet(rFoods()),
@@ -1235,7 +1277,7 @@ const A={
  mpick:t=>{const v=(pick.q||0)*pick.L[pick.mi].v,o=pick.L[pick.mi=+t.dataset.i];pick.q=pick.base?(o.w?Math.round(v):Math.max(.5,Math.round(v/o.v*2)/2)):o.w?pick.f.b:1;$('#meas').innerHTML=rMeas()},
  mstep:t=>{const o=pick.L[pick.mi],d=+t.dataset.d,q=pick.q||0,s=o.w?(o.l==='g'?10:50):1;pick.q=o.w?Math.max(s,q+d*s):d<0?(q<=1?.5:Math.max(1,q-1)):(q<1?1:q+1);$('#fv').value=fmtN(pick.q);$('#fcalc').innerHTML=foodCalc(pick.q)},
  fadd:t=>{const q=num($('#fv').value);if(q==null||q<=0){toast('Coloque a quantidade');return}const d=dietDay(true),{n,u,b,k,p,c,g}=pick.f,o=pick.L[pick.mi],e={n,u,b,k,p,c,g,v:Math.round(q*o.v*100)/100,mu:o.w?'':o.l,mq:q};
-  if(pick.i>=0)d.x[pick.i]={...d.x[pick.i],...e};else{d.x.push(pick.m?{...e,m:pick.m}:e);if(pick.m){d.rep[pick.m]=1;d.done[pick.m]=1}}
+  if(pick.i>=0)d.x[pick.i]={...d.x[pick.i],...e};else{d.x.push(pick.m?{...e,m:pick.m}:e);if(pick.m&&!d.rep[pick.m]){d.rep[pick.m]=1;d.done[pick.m]=1}}
   closeModal();dietSaved();toast('Anotado: '+foodLbl(e));if(t.dataset.more)openSheet(rFoods())},
  fdel:t=>{const d=dietDay(true),[e]=d.x.splice(+t.dataset.i,1);if(e.m&&!d.x.some(x=>x.m===e.m)){delete d.rep[e.m];delete d.done[e.m]}dietSaved()},
  unrep:t=>{const k=t.dataset.k;confirmBox('Apagar o que você anotou nesta refeição e voltar para a base?',()=>{const d=dietDay(true);d.x=d.x.filter(e=>e.m!==k);delete d.rep[k];delete d.done[k];dietSaved()})},

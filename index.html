@@ -892,6 +892,9 @@ const D_CARB={n:'Carboidrato',ops:[
  O('arroz_int','300 g de arroz integral',372,8,77,3),
  O('macarrao','240 g de macarrão',379,14,74,2),
  O('batata','440 g de batata cozida',383,8,88,0),
+ O('batata_air','250 g de batata na air fryer (natural, pouco óleo)',375,8,68,9),
+ O('batata_air_cong','170 g de batata na air fryer (congelada)',374,6,58,14),
+ O('batata_frita','120 g de batata frita de restaurante',374,4,49,18,'Mais gordura; melhor para quando sair'),
  O('batata_doce','500 g de batata-doce cozida',385,5,90,1),
  O('mandioca','300 g de mandioca cozida',375,2,90,1),
  O('cuscuz','340 g de cuscuz de milho pronto',384,7,86,2),
@@ -976,7 +979,7 @@ const MED={'Peito de frango':'filé pequeno:80,filé médio:120,filé grande:170
 'Hambúrguer':M_TAM,'Cheeseburger de fast-food':'simples:1,duplo:1.5','X-tudo':M_TAM,'Pizza':M_FT+',brotinho inteiro:2.4','Pizza doce':M_FT+',brotinho inteiro:2.4','Cachorro-quente':M_TAM,'Coxinha':'de festa:.3,média:1,grande:1.4','Pastel de carne':'de festa:.2,médio:1,grande:1.5','Esfiha de carne':'pequena:.6,média:1','Pão de queijo':'pequeno:.35,médio:.7,grande:1','Sanduíche natural':'metade:.5,inteiro:1','Pipoca':'saquinho:1,balde pequeno:2,balde grande:4',
 'Café com leite':'xícara:150,copo:250','Leite integral':'copo:200','Leite desnatado':'copo:200','Iogurte natural':'pote:170,colher de sopa:30','Suco de laranja':'copo:300,jarra:1000','Água de coco':'copo:300','Refrigerante':M_LATA,'Refrigerante zero':M_LATA,'Energético':'lata:1,lata grande:1.9','Cerveja':'copo:.85,long neck:.95,lata:1,garrafa de 600 ml:1.7','Chope':'copo:300,caneca:500','Caipirinha':'copo:1','Vinho':'taça:1,garrafa:5'};
 // Mesmas medidas nos itens da base
-const BASE_MED={arroz:'Arroz',arroz_int:'Arroz integral',macarrao:'Macarrão',batata:'Batata cozida',batata_doce:'Batata-doce',mandioca:'Mandioca',cuscuz:'Cuscuz',frango:'Peito de frango',sobrecoxa:'Coxa ou sobrecoxa sem pele',patinho:'Patinho',acem:'Carne moída comum',porco:'Lombo de porco',tilapia:'Tilápia',mamao:'Mamão',manga:'Manga',uva:'Uva',melancia:'Melancia',morango:'Morango'};
+const BASE_MED={batata_air:'Batata na air fryer (natural, pouco óleo)',batata_air_cong:'Batata na air fryer (congelada)',batata_frita:'Batata frita de restaurante',arroz:'Arroz',arroz_int:'Arroz integral',macarrao:'Macarrão',batata:'Batata cozida',batata_doce:'Batata-doce',mandioca:'Mandioca',cuscuz:'Cuscuz',frango:'Peito de frango',sobrecoxa:'Coxa ou sobrecoxa sem pele',patinho:'Patinho',acem:'Carne moída comum',porco:'Lombo de porco',tilapia:'Tilápia',mamao:'Mamão',manga:'Manga',uva:'Uva',melancia:'Melancia',morango:'Morango'};
 const isW=f=>f.u==='g'||f.u==='ml';
 // Medida inicial: a primeira nas comidas pesadas, o tamanho médio nas outras
 const measDef=(f,L)=>isW(f)?0:Math.max(0,L.findIndex(m=>m.v===1));

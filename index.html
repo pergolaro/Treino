@@ -890,18 +890,21 @@ const D_PROT={n:'Proteína',ops:[
  O('frango','150 g de peito de frango',248,46,0,5),
  O('sobrecoxa','160 g de coxa ou sobrecoxa sem pele',320,45,0,14),
  O('patinho','130 g de patinho (bife ou moído)',285,47,0,10),
- O('acem','160 g de carne moída comum',340,43,0,17,'Escorra a gordura e não use o azeite da salada'),
+ O('acem','160 g de carne moída comum',340,43,0,17,'Escorra a gordura e não use o azeite'),
  O('porco','130 g de lombo de porco',273,46,0,8),
  O('tilapia','180 g de tilápia',230,47,0,5),
  O('atum','2 latas de atum em água (200 g drenado)',232,50,0,2,'Até 3 vezes por semana'),
- O('sardinha','2 latas de sardinha (170 g drenado)',350,42,0,19,'Não use o azeite da salada'),
- O('ovos','4 ovos + 4 claras',354,40,2,19,'Quando não tiver carne; não use o azeite da salada')]};
-const D_LEG={n:'Salada e legumes',ops:[
+ O('sardinha','2 latas de sardinha (170 g drenado)',350,42,0,19,'Não use o azeite'),
+ O('ovos','4 ovos + 4 claras',354,40,2,19,'Quando não tiver carne; não use o azeite')]};
+const D_LEG={n:'Salada e legumes',quick:['Sem salada','Com salada'],ops:[
+ O('sem_salada','1 colher de chá de azeite na comida',45,0,0,5),
  O('salada','Salada e legumes à vontade + 1 colher de chá de azeite',85,2,8,5),
  O('congelado','Legumes congelados no vapor + 1 colher de chá de azeite',85,2,8,5),
  O('couve','Couve ou repolho refogado com 1 colher de chá de azeite',85,2,8,5),
  O('sopa','Abobrinha, chuchu ou cenoura cozidos + 1 colher de chá de azeite',85,2,8,5)]};
 const D_FRUTA={n:'Fruta',ops:[
+ O('fruta','1 fruta, a que tiver em casa',80,1,20,0,'Sem salada no dia? Então não pule a fruta'),
+ O('sem_fruta','Sem fruta hoje',0,0,0,0),
  O('maca','1 maçã',78,0,21,0),
  O('banana','1 banana',90,1,23,0),
  O('laranja','1 laranja',85,2,21,0),
@@ -920,8 +923,9 @@ const DIET=[
   O('iogurte','200 g de iogurte natural + 1 whey',242,31,12,9),
   O('vitamina','Vitamina: 1 whey + 200 ml de leite desnatado + 1 banana',280,32,36,3,'Para beber quando não der vontade de comer')]}]},
  {id:'almoco',n:'Almoço',h:'12h30',slots:[D_CARB,D_PROT,D_LEG,D_FRUTA]},
- {id:'lanche',n:'Lanche',h:'15h',slots:[{n:'Lanche',ops:[
+ {id:'lanche',n:'Lanche',h:'15h',slots:[{n:'Lanche',quick:['Whey','Ovo'],ops:[
   O('whey_leite','1 whey com 200 ml de leite desnatado',190,31,13,2),
+  O('ovos3','3 ovos cozidos ou mexidos sem óleo',215,19,1,15),
   O('whey_aveia','1 whey com água + 20 g de aveia',198,27,16,4),
   O('whey_fruta','1 whey com água + 1 fruta',200,24,24,2),
   O('whey_iogurte','1 whey + 200 g de iogurte desnatado',202,32,15,3),
@@ -937,7 +941,7 @@ const DIET=[
   O('banana_castanha','1 banana com 20 g de amendoim ou castanha',205,5,26,10),
   O('tapioca','Tapioca (60 g de goma) com 1 fatia de queijo',204,5,36,5),
   O('bananas','2 bananas',180,2,46,1,'Para quando estiver na rua')]}]},
- {id:'janta',n:'Janta',h:'21h30',slots:[D_CARB,D_PROT,D_LEG,D_FRUTA]}];
+ {id:'janta',n:'Janta',h:'21h30',slots:[D_CARB,D_PROT,D_LEG]}];
 // Registro do dia: {data:{done:{refeição:1},sel:{'refeição.item':opção}}}
 let diet=LS.get('diet_v1',{});
 function saveDiet(){const ks=Object.keys(diet).sort();while(ks.length>90)delete diet[ks.shift()];LS.set('diet_v1',diet)}
@@ -952,6 +956,9 @@ const waterGoal=()=>new Date().getDay()===0?4:5;
 const litros=n=>(n*BOTTLE/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' L';
 function rAgua(d){const w=d.w||0,g=waterGoal();
  return `<div class="card" id="agua"><div class="exhead"><div><div class="exn">💧 Água</div><div class="exm">Meta de hoje: ${g} garrafas de 710 ml (${litros(g)})</div></div><span class="cnt ${w>=g?'full':''}">${w}/${g}</span></div><div class="bar" style="margin:12px 0"><i style="width:${Math.min(100,w/g*100)}%"></i></div><div style="display:flex;align-items:center;gap:10px"><button class="chk" data-act="wminus" aria-label="Tirar uma garrafa">−</button><div style="flex:1;text-align:center;font-weight:700">${litros(w)}</div><button class="chk dchk" data-act="wplus" aria-label="Somar uma garrafa">+</button></div>${w>=WATER_MAX?`<div class="warm" style="margin:10px 0 0">Já são ${litros(w)}. Daqui para a frente, beba só se tiver sede, sem forçar.</div>`:w>=g?'<div class="warm" style="margin:10px 0 0">Meta batida. Beba mais só se tiver sede.</div>':''}</div>`}
+// Botões de troca rápida; o último fica aceso também para as outras opções quando o item é tem/não tem
+function quickBtns(m,i,o){const s=m.slots[i];if(!s.quick)return '';const at=s.ops.indexOf(o),on=j=>at===j||(s===D_LEG&&j===1&&at>1);
+ return `<div class="seg2" style="background:var(--card2);margin:10px 0 2px">${s.quick.map((l,j)=>`<button class="${on(j)?'on':''}" ${on(j)?'style="background:var(--grad);color:#fff"':''} data-act="dpick" data-k="${m.id}" data-i="${i}" data-o="${j}">${l}</button>`).join('')}</div>`}
 function rDieta(){const d=dietDay(),eat=dietSum(DIET.filter(m=>d.done[m.id]).flatMap(m=>mealOps(d,m))),day=dietSum(DIET.flatMap(m=>mealOps(d,m)));
  const n=DIET.filter(m=>d.done[m.id]).length;
  const bar=(l,v,g,u)=>`<div style="margin-top:9px"><div style="display:flex;justify-content:space-between;font-size:13px"><span class="r2" style="color:var(--mut)">${l}</span><span><b>${fmtInt(v)}</b> de ${fmtInt(g)}${u}</span></div><div class="bar"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`;
@@ -960,7 +967,7 @@ function rDieta(){const d=dietDay(),eat=dietSum(DIET.filter(m=>d.done[m.id]).fla
  h+=`<div class="hint">Toque em um item para trocar. Pesos já prontos: cozido, grelhado ou drenado.</div>`;
  DIET.forEach(m=>{const os=mealOps(d,m),s=dietSum(os),ok=!!d.done[m.id];
   h+=`<div class="card" data-meal="${m.id}"><div class="exhead"><div><div class="exn">${m.n}</div><div class="exm">${m.h} · ${fmtInt(s.k)} kcal · ${s.p} g de proteína</div></div><button class="chk ${ok?'dchk':''}" data-act="dmeal" data-k="${m.id}" aria-label="Marcar ${m.n}">✓</button></div>`+
-  os.map((o,i)=>`<div class="row" data-act="dswap" data-k="${m.id}" data-i="${i}"><div><div class="r1">${esc(o.n)}</div>${o.obs||o!==m.slots[i].ops[0]?`<div class="r2">${[o!==m.slots[i].ops[0]?'Trocado hoje':'',esc(o.obs)].filter(Boolean).join(' · ')}</div>`:''}</div><span class="r2" style="white-space:nowrap">trocar ›</span></div>`).join('')+`</div>`});
+  os.map((o,i)=>quickBtns(m,i,o)+`<div class="row" data-act="dswap" data-k="${m.id}" data-i="${i}"><div><div class="r1">${esc(o.n)}</div>${o.obs||o!==m.slots[i].ops[0]?`<div class="r2">${[o!==m.slots[i].ops[0]?'Trocado hoje':'',esc(o.obs)].filter(Boolean).join(' · ')}</div>`:''}</div><span class="r2" style="white-space:nowrap">trocar ›</span></div>`).join('')+`</div>`});
  return h+`<div class="h2">Ajuste pela balança</div><div class="card" style="font-size:14px;color:var(--mut);line-height:1.6">Pese-se 3 vezes por semana, em jejum, e olhe a média. O ideal é perder de 0,3 a 0,5 kg por semana.<br><b style="color:var(--tx)">Não caiu em 2 semanas:</b> 60 g a menos de arroz no almoço e na janta.<br><b style="color:var(--tx)">Caiu mais de 0,7 kg por semana ou a força despencou:</b> arroz em 350 g no almoço e na janta.</div>`}
 function rDietSwap(id,i){const m=DIET.find(x=>x.id===id),s=m.slots[i],cur=dietOp(dietDay(),m,i);
  return `<h3>${m.n}: ${s.n.toLowerCase()}</h3><div class="exm" style="margin:-6px 0 12px">A troca vale só para hoje.</div><div class="card">`+s.ops.map((o,j)=>`<div class="row ${o===cur?'sel':''}" data-act="dpick" data-k="${id}" data-i="${i}" data-o="${j}"><div><div class="r1">${esc(o.n)}</div><div class="r2">${o.k} kcal · ${o.p} g de proteína${j?'':' · padrão'}${o.obs?' · '+esc(o.obs):''}</div></div><span class="r2">${o===cur?'✓':'›'}</span></div>`).join('')+`</div><button class="link" data-act="close">Cancelar</button>`}
